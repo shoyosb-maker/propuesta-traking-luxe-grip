@@ -186,6 +186,7 @@
     letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
   }
   .btn-mini:hover{color:var(--text);border-color:rgba(212,175,55,.55)}
+  .fecha-viva{color:var(--gold-light);font-weight:600;border-bottom:1px dotted rgba(212,175,55,.45);white-space:nowrap}
 
   .check{list-style:none;margin:0;padding:0;display:grid;gap:9px}
   .check li{position:relative;padding-left:24px;font-size:14px;color:var(--text-2);line-height:1.6}
@@ -294,6 +295,7 @@
     .signature-print{display:block;height:22mm;width:100%;object-fit:contain;filter:none;opacity:1}
     .sign-hint{display:none}
     .sign-cap{color:#8A7A4E}
+    .fecha-viva{color:#12151C;border-bottom:0;font-weight:600}
 
     .check{gap:1.6mm}
     .check li{color:#3A4250;font-size:9.4pt}
@@ -557,7 +559,7 @@
   <!-- ============ ACEPTACIÓN ============ -->
   <section class="card" id="firma">
     <div class="sec-head"><span class="sec-num">✓</span><h2>Aceptación del anexo</h2></div>
-    <p>Este anexo se entiende aceptado con la firma de la sección 15 de la Propuesta. En constancia, se firma en Pereira, Risaralda (Colombia), a los __________ días del mes de ____________________ de 2026.</p>
+    <p>Este anexo se entiende aceptado con la firma de la sección 15 de la Propuesta. En constancia, se firma en Pereira, Risaralda (Colombia), el <time class="fecha-viva" id="fecha-firma">____ de ____________ de ______</time>.</p>
     <p class="no-print" style="font-size:13px;color:var(--muted)">Firma en los recuadros punteados con el dedo, el ratón o el lápiz. La firma se conserva en este dispositivo y se imprime al descargar el PDF.</p>
 
     <div class="sign-grid">
@@ -651,6 +653,28 @@
       if (e.key === 'Enter') { e.preventDefault(); field.blur(); }
     });
   });
+
+  /* ---------- Fecha de aceptación en tiempo real ---------- */
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var fechaEl = document.getElementById('fecha-firma');
+
+  function pintarFecha() {
+    if (!fechaEl) return;
+    var hoy = new Date();
+    var texto = null;
+    try {
+      texto = hoy.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (err) { texto = null; }
+    if (!texto) texto = hoy.getDate() + ' de ' + MESES[hoy.getMonth()] + ' de ' + hoy.getFullYear();
+    fechaEl.textContent = texto;
+    fechaEl.setAttribute('datetime', hoy.getFullYear() + '-' + ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2));
+  }
+
+  pintarFecha();
+  setInterval(pintarFecha, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) pintarFecha(); });
+  window.addEventListener('focus', pintarFecha);
+  window.addEventListener('beforeprint', pintarFecha);
 
   /* ---------- Firmas (dedo / ratón / lápiz) ---------- */
   var SIGN_PADS = [
