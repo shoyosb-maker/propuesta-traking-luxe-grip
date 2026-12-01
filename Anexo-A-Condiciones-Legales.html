@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Anexo A — Condiciones legales y contractuales | Luxe Grip &amp; Cattle Brand</title>
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -49,13 +52,9 @@
     border-bottom:1px solid rgba(212,175,55,.18);
   }
   .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
-  .brand{display:flex;align-items:center;gap:12px;min-width:0}
-  .brand-mark{
-    width:38px;height:38px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;
-    border:1px solid rgba(212,175,55,.35);
-    background:linear-gradient(150deg,rgba(212,175,55,.18),rgba(19,25,36,.9));
-    font-family:var(--serif);font-size:14px;color:var(--gold-light);
-  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:inherit}
+  .brand-mark{width:40px;height:44px;flex:0 0 auto;display:grid;place-items:center}
+  .brand-mark img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
   .brand-name{font-family:var(--serif);font-size:16px;line-height:1.1;white-space:nowrap}
   .brand-sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);line-height:1.4}
 
@@ -68,6 +67,10 @@
   .btn-gold{background:linear-gradient(135deg,#E5C158,#D4AF37 52%,#9A7B38);color:#12151C;box-shadow:0 10px 26px rgba(212,175,55,.26)}
   .btn-gold:hover{filter:brightness(1.07)}
   .btn-ghost{background:rgba(21,28,40,.9);color:var(--gold-light);border:1px solid rgba(212,175,55,.32)}
+  .btn-ghost:hover{background:rgba(30,38,56,.95)}
+  .btn svg{width:15px;height:15px;fill:currentColor;flex:0 0 auto}
+  .header-actions{display:flex;align-items:center;gap:10px}
+  .footer-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
   main{padding:28px 0 0}
   .hero,.card{
@@ -181,9 +184,12 @@
     .sign-grid{grid-template-columns:1fr}
     h1{font-size:30px}
     .card,.hero{padding:24px}
+    .brand-sub{display:none}
   }
   @media (max-width:560px){
     .meta-grid{grid-template-columns:1fr}
+    .header-actions .btn span{display:none}
+    .header-actions .btn{padding:11px}
   }
 
   @media print{
@@ -281,14 +287,23 @@
 
 <header class="site-header no-print">
   <div class="wrap">
-    <div class="brand">
-      <div class="brand-mark">LG</div>
+    <a class="brand" href="index.html" title="Volver a la página inicial">
+      <div class="brand-mark"><img src="assets/logo.png" alt="Luxe Grip &amp; Cattle Brand"></div>
       <div>
         <div class="brand-name">Luxe Grip &amp; Cattle</div>
         <div class="brand-sub">Anexo A · Condiciones legales</div>
       </div>
+    </a>
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h3v9h5v-6h2v6h5v-9h3l-9-8z"/></svg>
+        <span>Inicio</span>
+      </a>
+      <button class="btn btn-gold" id="btn-pdf" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h7l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5L13 3.5zM8 12h8v1.6H8V12zm0 3.2h8v1.6H8v-1.6z"/></svg>
+        <span>Descargar PDF</span>
+      </button>
     </div>
-    <button class="btn btn-gold" id="btn-pdf" type="button">Descargar PDF</button>
   </div>
 </header>
 
@@ -555,7 +570,16 @@
       <div class="foot-tag">Anexo A — Luxe Grip &amp; Cattle Brand</div>
       <p class="foot-note">Documento complementario de la propuesta del 30 de noviembre de 2026. Prohibida su divulgación o reproducción total o parcial sin autorización.</p>
     </div>
-    <button class="btn btn-gold no-print" id="btn-pdf-footer" type="button">Descargar PDF</button>
+    <div class="footer-actions">
+      <a class="btn btn-ghost no-print" href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h3v9h5v-6h2v6h5v-9h3l-9-8z"/></svg>
+        <span>Volver al inicio</span>
+      </a>
+      <button class="btn btn-gold no-print" id="btn-pdf-footer" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h7l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5L13 3.5zM8 12h8v1.6H8V12zm0 3.2h8v1.6H8v-1.6z"/></svg>
+        <span>Descargar PDF</span>
+      </button>
+    </div>
   </div>
 </footer>
 

@@ -19,5 +19,9 @@ Documentos de la propuesta comercial y su anexo legal para la aplicación web de
 - `index.html` — portada con acceso a los documentos.
 - `Propuesta-Luxe-Grip-Tracking.html` / `.pdf` — propuesta comercial y técnica (14 páginas).
 - `Anexo-A-Condiciones-Legales.html` / `.pdf` — anexo contractual (7 páginas, 26 cláusulas).
+- `assets/logo.png` — logo Luxe Grip & Cattle Brand.
+- `assets/favicon.png` / `assets/favicon.ico` — favicon del sitio.
+
+Tanto la propuesta como el anexo incluyen un enlace **Inicio** en el encabezado y **Volver al inicio** en el pie para regresar a la portada (`index.html`).
 
 > Documento confidencial. Prohibida su divulgación o reproducción total o parcial sin autorización.
