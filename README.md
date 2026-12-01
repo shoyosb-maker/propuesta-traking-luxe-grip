@@ -10,7 +10,7 @@ Documentos de la propuesta comercial y su anexo legal para la aplicación web de
 ## Cómo se diligencia
 
 1. Abre el documento en el navegador.
-2. Completa los campos con línea punteada y firma en el recuadro de la sección 15 (dedo, ratón o lápiz).
+2. Completa los campos con línea punteada y firma con el dedo, el ratón o el lápiz: en el recuadro de la sección 15 de la propuesta y en los recuadros de «Aceptación del anexo». La firma se guarda en el navegador y se imprime con el documento.
 3. Pulsa **Descargar PDF** y elige «Guardar como PDF».
 4. Envía una copia diligenciada y firmada a **shoyosb@gmail.com** o al WhatsApp **+57 317 736 6474**.
 
