@@ -1,6 +1,6 @@
-# Propuesta — Tracking logístico Luxe Grip & Cattle Brand
+# Propuesta — CRM logístico y comercial Luxe Grip & Cattle Brand
 
-Documentos de la propuesta comercial y su anexo legal para la aplicación web de seguimiento de pedidos y envíos.
+Documentos de la propuesta comercial y su anexo legal para el CRM logístico y comercial: dos fases base (CRM y USPS) y dos fases opcionales (Meta e IA) para clientes, prospectos, bodegas, envíos y guías de entrega.
 
 | Documento | HTML | PDF |
 |---|---|---|
@@ -17,10 +17,25 @@ Documentos de la propuesta comercial y su anexo legal para la aplicación web de
 ## Estructura
 
 - `index.html` — portada con acceso a los documentos.
-- `Propuesta-Luxe-Grip-Tracking.html` / `.pdf` — propuesta comercial y técnica (14 páginas).
+- `Propuesta-Luxe-Grip-Tracking.html` / `.pdf` — propuesta comercial y técnica con fases base y opcionales.
 - `Anexo-A-Condiciones-Legales.html` / `.pdf` — anexo contractual (7 páginas, 26 cláusulas).
 - `assets/logo.png` — logo Luxe Grip & Cattle Brand.
 - `assets/favicon.png` / `assets/favicon.ico` — favicon del sitio.
+
+## Fases del proyecto
+
+| Fase | Alcance | Duración | Valor |
+|---|---|---|---|
+| 1 | CRM base: clientes, direcciones, prospectos, bodegas, envíos, guías, balances y correos | 5 semanas | $5.300.000 COP |
+| 2 | Integración API de USPS: tracking y monitoreo | 3 semanas | $400.000 COP |
+| **Total base** | **Fases 1 + 2** | **8 semanas** | **$5.700.000 COP** |
+| 3 | Opcional — Integración API de Meta: Lead Ads y WhatsApp | 3 semanas | $1.600.000 COP |
+| 4 | Opcional — Integración de inteligencia artificial | 4 semanas | $3.400.000 COP |
+| **Total** | **Con todas las fases** | **15 semanas** | **$10.700.000 COP** |
+
+El alcance detallado de las fases 2 (USPS), 3 (Meta) y 4 (IA) está en la sección 03. La propuesta incluye un **selector interactivo de fases** en la sección 09: la base Fases 1 + 2 queda fija y las fases 3 y 4 se pueden marcar para actualizar el total y la duración. El **valor inicial de la sección 16** también se recalcula como el 50% de las fases seleccionadas. El PDF se genera con la selección visible al momento de imprimir.
+
+Mantenimiento: **USD $75/mes**.
 
 Tanto la propuesta como el anexo incluyen un enlace **Inicio** en el encabezado y **Volver al inicio** en el pie para regresar a la portada (`index.html`).
 

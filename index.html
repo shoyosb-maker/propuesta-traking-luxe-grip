@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Propuesta — Luxe Grip &amp; Cattle Brand</title>
+<title>Propuesta CRM — Luxe Grip &amp; Cattle Brand</title>
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -25,6 +25,8 @@
     background:
       radial-gradient(900px 500px at 80% -10%, rgba(212,175,55,.12), transparent 62%),
       radial-gradient(800px 440px at -10% 10%, rgba(59,130,246,.10), transparent 62%),
+      linear-gradient(180deg, rgba(8,11,16,.68), rgba(8,11,16,.84)),
+      url("assets/fondo-lujo-v2.jpg") center/cover no-repeat fixed,
       #080B10;
     color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;
     -webkit-font-smoothing:antialiased;
@@ -41,8 +43,10 @@
   .card{
     display:flex;flex-direction:column;gap:8px;text-decoration:none;
     padding:24px;border-radius:16px;
-    background:linear-gradient(180deg,rgba(19,25,36,.96),rgba(16,19,25,.96));
-    border:1px solid var(--border);
+    background:linear-gradient(180deg,rgba(19,25,36,.70),rgba(16,19,25,.82));
+    border:1px solid rgba(212,175,55,.18);
+    -webkit-backdrop-filter:blur(18px) saturate(135%);
+    backdrop-filter:blur(18px) saturate(135%);
     box-shadow:0 22px 54px -28px rgba(0,0,0,.95), inset 0 1px 0 rgba(229,193,88,.12);
     transition:transform .18s ease,border-color .18s ease;
   }
@@ -56,7 +60,7 @@
   .pdf-link{
     text-decoration:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
     color:var(--gold-light);padding:8px 12px;border-radius:8px;border:1px solid rgba(212,175,55,.3);
-    background:rgba(21,28,40,.8);
+    background:rgba(21,28,40,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   }
   .pdf-link:hover{background:rgba(30,38,56,.95)}
   footer{margin-top:34px;padding-top:16px;border-top:1px solid rgba(212,175,55,.15);font-size:12px;color:var(--muted)}
@@ -69,24 +73,24 @@
     <div class="mark"><img src="assets/logo.png" alt="Luxe Grip &amp; Cattle Brand"></div>
     <div>
       <div class="brand-name">Luxe Grip &amp; Cattle</div>
-      <div class="brand-sub">Tracking logístico · Propuesta</div>
+      <div class="brand-sub">CRM logístico · Propuesta</div>
     </div>
   </div>
 
   <h1>Propuesta y anexo legal</h1>
-  <p class="lead">Aplicación web de seguimiento de pedidos y envíos — operación logística en Estados Unidos. Documentos para revisión y aceptación del cliente.</p>
+  <p class="lead">CRM logístico y comercial en dos fases base — clientes, prospectos, bodegas, envíos y guías de entrega, con integración USPS y fases opcionales de Meta e IA, para la operación en Estados Unidos. Documentos para revisión y aceptación del cliente.</p>
 
   <div class="cards">
     <a class="card" href="Propuesta-Luxe-Grip-Tracking.html">
       <span class="kicker">Documento 01</span>
       <strong>Propuesta comercial y técnica</strong>
-      <span class="desc">Alcance del MVP, arquitectura, cronograma, inversión, criterios de aceptación y firma.</span>
+      <span class="desc">Alcance base (CRM y USPS) + fases opcionales (Meta e IA), arquitectura, cronograma, inversión, criterios de aceptación y firma.</span>
       <span class="cta">Abrir documento →</span>
     </a>
     <a class="card" href="Anexo-A-Condiciones-Legales.html">
       <span class="kicker">Documento 02</span>
       <strong>Anexo A — Condiciones legales y contractuales</strong>
-      <span class="desc">Cláusulas de ejecución, pagos, responsabilidad, propiedad intelectual, datos personales y controversias.</span>
+      <span class="desc">Cláusulas de ejecución por fases, pagos, responsabilidad, propiedad intelectual, datos personales y controversias.</span>
       <span class="cta">Abrir anexo →</span>
     </a>
   </div>

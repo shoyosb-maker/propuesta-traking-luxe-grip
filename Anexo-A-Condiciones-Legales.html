@@ -35,6 +35,8 @@
     background:
       radial-gradient(1100px 560px at 84% -8%, rgba(212,175,55,.10), transparent 62%),
       radial-gradient(900px 480px at -12% 6%, rgba(59,130,246,.10), transparent 62%),
+      linear-gradient(180deg, rgba(8,11,16,.70), rgba(8,11,16,.86)),
+      url("assets/fondo-lujo-v2.jpg") center/cover no-repeat fixed,
       var(--obsidian-deep);
     color:var(--text);
     font-family:var(--sans);
@@ -74,13 +76,15 @@
 
   main{padding:28px 0 0}
   .hero,.card{
-    border-radius:16px;border:1px solid var(--border);
-    background:linear-gradient(180deg, rgba(19,25,36,.94), rgba(16,19,25,.94));
+    border-radius:16px;border:1px solid rgba(212,175,55,.18);
+    background:linear-gradient(180deg, rgba(19,25,36,.70), rgba(16,19,25,.82));
+    -webkit-backdrop-filter:blur(18px) saturate(135%);
+    backdrop-filter:blur(18px) saturate(135%);
     box-shadow:0 22px 54px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(229,193,88,.12);
     margin-bottom:22px;
   }
   .hero{position:relative;overflow:hidden;padding:38px;border-color:rgba(212,175,55,.24);
-    background:linear-gradient(145deg, rgba(23,31,45,.96), rgba(8,11,16,.98));}
+    background:linear-gradient(145deg, rgba(23,31,45,.78), rgba(8,11,16,.90));}
   .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(520px 280px at 92% 0%, rgba(212,175,55,.16), transparent 70%);}
   .hero > *{position:relative}
@@ -93,7 +97,7 @@
   h1{font-family:var(--serif);font-weight:700;font-size:38px;line-height:1.14;letter-spacing:-.02em;margin:16px 0 12px}
   .lead{font-size:16.5px;line-height:1.7;color:var(--text-2);max-width:70ch;margin:0}
   .meta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
-  .meta{padding:13px 15px;border-radius:12px;background:rgba(21,28,40,.78);border:1px solid rgba(255,255,255,.06)}
+  .meta{padding:13px 15px;border-radius:12px;background:rgba(21,28,40,.56);border:1px solid rgba(255,255,255,.07);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   .meta-label{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
   .meta-value{font-size:13.5px;line-height:1.45;color:var(--text)}
 
@@ -138,8 +142,9 @@
 
   .note{
     display:flex;gap:12px;align-items:flex-start;padding:15px 18px;border-radius:12px;
-    background:rgba(21,28,40,.82);border:1px solid rgba(255,255,255,.055);
+    background:rgba(21,28,40,.60);border:1px solid rgba(255,255,255,.06);
     border-left:3px solid var(--gold);font-size:14px;color:var(--text-2);line-height:1.62;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   }
 
   .field{
@@ -230,6 +235,7 @@
       background:#fff!important;border:1px solid #E2D9BE!important;
       box-shadow:none!important;border-radius:10px;margin:0 0 5mm;
     }
+    .hero,.card,.meta,.note{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
     .hero{
       padding:0 0 6mm;border:0!important;border-radius:0;
       border-top:4mm solid #D4AF37!important;
@@ -341,9 +347,9 @@
   <section class="hero">
     <div class="eyebrow"><span class="dot"></span>Anexo A · Documento contractual</div>
     <h1>Condiciones legales y contractuales</h1>
-    <p class="lead">Cláusulas que integran y complementan la propuesta comercial y técnica del 30 de noviembre de 2026, para el diseño, desarrollo e implementación de la aplicación web de seguimiento de pedidos y envíos.</p>
+    <p class="lead">Cláusulas que integran y complementan la propuesta comercial y técnica del 3 de diciembre de 2026, para el diseño, desarrollo e implementación del CRM logístico y comercial, ejecutado por fases.</p>
     <div class="meta-grid">
-      <div class="meta"><div class="meta-label">Referencia</div><div class="meta-value">Propuesta del 30/11/2026</div></div>
+      <div class="meta"><div class="meta-label">Referencia</div><div class="meta-value">Propuesta del 03/12/2026</div></div>
       <div class="meta"><div class="meta-label">Cliente</div><div class="meta-value">Luxe Grip and Cattle Brand</div></div>
       <div class="meta"><div class="meta-label">Prestador</div><div class="meta-value">Sebastián Hoyos Botero</div></div>
       <div class="meta"><div class="meta-label">Aceptación</div><div class="meta-value">Con la firma de la sección 15 de la propuesta</div></div>
@@ -366,7 +372,7 @@
   <!-- ============ INTEGRACIÓN ============ -->
   <section class="card" id="integracion">
     <div class="sec-head"><span class="sec-num">01</span><h2>Integración del anexo y datos de las partes</h2></div>
-    <p>Este anexo forma parte integral de la propuesta comercial y técnica de fecha 30 de noviembre de 2026 («la Propuesta») y se entiende aceptado con la firma de su sección 15. En lo relativo al alcance, al precio y al cronograma prevalece la Propuesta; en las materias propias de este documento, prevalece este anexo.</p>
+    <p>Este anexo forma parte integral de la propuesta comercial y técnica de fecha 3 de diciembre de 2026 («la Propuesta») y se entiende aceptado con la firma de su sección 15. En lo relativo al alcance, al precio y al cronograma prevalece la Propuesta; en las materias propias de este documento, prevalece este anexo.</p>
 
     <div class="table-wrap" style="margin-top:16px">
       <table>
@@ -404,7 +410,7 @@
 
     <article class="clause">
       <h3><span class="tag">Cláusula 3</span>Objeto y alcance</h3>
-      <p>El Prestador diseñará, desarrollará e implementará la aplicación web descrita en la Propuesta, con las funcionalidades y las exclusiones allí definidas. Todo trabajo no descrito expresamente se entiende por fuera del alcance y requerirá cotización separada.</p>
+      <p>El Prestador diseñará, desarrollará e implementará el CRM logístico y comercial descrito en la Propuesta, con las funcionalidades, las fases y las exclusiones allí definidas. La Fase 1 comprende el núcleo del CRM y la Fase 2 la integración de tracking con USPS; ambas integran el alcance base contratado. Las fases 3 (Meta) y 4 (inteligencia artificial) son opcionales y solo se ejecutan si el Cliente las aprueba por escrito. Todo trabajo no descrito expresamente se entiende por fuera del alcance y requerirá cotización separada.</p>
     </article>
 
     <article class="clause">
@@ -419,7 +425,7 @@
 
     <article class="clause">
       <h3><span class="tag">Cláusula 5</span>Plazo y dependencias del Cliente</h3>
-      <p>El plazo de cinco (5) semanas contará desde el pago del primer hito y la entrega de accesos, credenciales de prueba, archivo CSV y números de tracking. Las demoras atribuibles al Cliente o a terceros suspenderán el cómputo del plazo, sin penalidad para el Prestador.</p>
+      <p>El plazo de la Fase 1 es de cinco (5) semanas y contará desde el pago del primer hito y la entrega de los accesos, los datos de ejemplo, la plantilla de la guía de entrega, las reglas de numeración y los textos de los correos. La Fase 2 tendrá un plazo de tres (3) semanas y comenzará con la aceptación de la Fase 1 y la entrega de las credenciales y aprobaciones de USPS. Las fases 3 y 4 tendrán los plazos indicados en la Propuesta y comenzarán con su aprobación escrita y la entrega de las credenciales y aprobaciones correspondientes. Las demoras atribuibles al Cliente o a terceros, incluidos los tiempos de aprobación de USPS y Meta, suspenderán el cómputo del plazo sin penalidad para el Prestador.</p>
     </article>
 
     <article class="clause">
@@ -434,12 +440,12 @@
 
     <article class="clause">
       <h3><span class="tag">Cláusula 8</span>Precio</h3>
-      <p>El valor total del desarrollo es de <strong>cuatro millones quinientos mil pesos colombianos ($4.500.000 COP)</strong>, pagaderos según los hitos de la cláusula 9.</p>
+      <p>El valor total del proyecto base es de <strong>cinco millones setecientos mil pesos colombianos ($5.700.000 COP)</strong>, correspondientes a la Fase 1 (<strong>$5.300.000 COP</strong>) y la Fase 2 (<strong>$400.000 COP</strong>), pagaderos según los hitos de la cláusula 9. Las fases 3 y 4 tienen valores de <strong>$1.600.000</strong> y <strong>$3.400.000 COP</strong> respectivamente, y solo se causan si el Cliente las aprueba por escrito. El total con ambas fases opcionales es de <strong>$10.700.000 COP</strong>.</p>
     </article>
 
     <article class="clause">
       <h3><span class="tag">Cláusula 9</span>Forma de pago</h3>
-      <p>El pago se realiza en tres hitos: <strong>50%</strong> ($2.250.000 COP) al aceptar la propuesta y reservar agenda; <strong>30%</strong> ($1.350.000 COP) con la entrega de los módulos administrativo, de importación CSV y de integración; y <strong>20%</strong> ($900.000 COP) con la entrega final, las pruebas y la publicación. Cada pago se acredita contra la entrega del comprobante correspondiente.</p>
+      <p>La Fase 1 se paga en tres hitos: <strong>50%</strong> ($2.650.000 COP) al aceptar la propuesta y reservar agenda; <strong>30%</strong> ($1.590.000 COP) con la entrega de los módulos de clientes, prospectos, bodegas y envíos; y <strong>20%</strong> ($1.060.000 COP) con las guías, los balances, las pruebas y la publicación. La Fase 2 se paga <strong>50%</strong> ($200.000 COP) al inicio y <strong>50%</strong> ($200.000 COP) contra su aceptación. Las fases 3 y 4, si se aprueban, se pagan <strong>50%</strong> al inicio y <strong>50%</strong> contra su aceptación. Cada pago se acredita contra la entrega del comprobante correspondiente.</p>
     </article>
 
     <article class="clause">
@@ -464,17 +470,17 @@
 
     <article class="clause">
       <h3><span class="tag">Cláusula 13</span>Garantía de corrección</h3>
-      <p>El Prestador corregirá sin costo los errores del alcance entregado que se reporten dentro de los treinta (30) días calendario siguientes a la aceptación final. La garantía no cubre cambios de alcance, modificaciones realizadas por terceros, uso indebido ni fallas de servicios de terceros.</p>
+      <p>El Prestador corregirá sin costo los errores del alcance entregado que se reporten dentro de los treinta (30) días calendario siguientes a la aceptación de la fase correspondiente. La garantía no cubre cambios de alcance, modificaciones realizadas por terceros, uso indebido ni fallas de servicios de terceros.</p>
     </article>
 
     <article class="clause">
       <h3><span class="tag">Cláusula 14</span>Mantenimiento técnico</h3>
-      <p>El mantenimiento es opcional y tiene un valor de <strong>USD $50 mensuales</strong>, con hasta dos (2) horas de trabajo y respuesta en dos (2) días hábiles. No incluye desarrollos nuevos ni cambios de alcance, que se cotizan aparte.</p>
+      <p>El mantenimiento tiene un valor de <strong>USD $75 mensuales</strong>, con hasta tres (3) horas de trabajo y respuesta en dos (2) días hábiles. No incluye desarrollos nuevos ni cambios de alcance, que se cotizan aparte.</p>
     </article>
 
     <article class="clause">
       <h3><span class="tag">Cláusula 15</span>Límite de responsabilidad</h3>
-      <p>La responsabilidad total del Prestador, por cualquier causa, se limita al valor efectivamente pagado por el Cliente. Se excluyen el lucro cesante, el daño indirecto o consecuencial y los perjuicios derivados de la indisponibilidad, los cambios de precio o la descontinuación de servicios de terceros, entre ellos AWS, ShipStation, Resend y los transportistas.</p>
+      <p>La responsabilidad total del Prestador, por cualquier causa, se limita al valor efectivamente pagado por el Cliente. Se excluyen el lucro cesante, el daño indirecto o consecuencial y los perjuicios derivados de la indisponibilidad, los cambios de precio, los rechazos de aprobación o la descontinuación de servicios de terceros, entre ellos AWS, USPS, Meta, el proveedor de inteligencia artificial, Resend y los servicios de almacenamiento.</p>
     </article>
 
     <article class="clause">
@@ -489,7 +495,7 @@
 
     <article class="clause">
       <h3><span class="tag">Cláusula 17</span>Propiedad intelectual</h3>
-      <p>Los derechos patrimoniales de autor sobre el software desarrollado se ceden al Cliente una vez pagado el valor total acordado. El Prestador conserva la titularidad de sus componentes preexistentes, librerías propias, arquitectura y conocimientos técnicos, sobre los cuales otorga al Cliente una licencia perpetua, no exclusiva e intransferible para usar la aplicación. Los componentes de código abierto se rigen por sus propias licencias, cuya relación se entregará junto con el código fuente.</p>
+      <p>Los derechos patrimoniales de autor sobre el software desarrollado se ceden al Cliente una vez pagado el valor de las fases ejecutadas y aceptadas. El Prestador conserva la titularidad de sus componentes preexistentes, librerías propias, arquitectura y conocimientos técnicos, sobre los cuales otorga al Cliente una licencia perpetua, no exclusiva e intransferible para usar la aplicación. Los componentes de código abierto se rigen por sus propias licencias, cuya relación se entregará junto con el código fuente.</p>
     </article>
 
     <article class="clause">
@@ -504,7 +510,7 @@
 
     <article class="clause">
       <h3><span class="tag">Cláusula 20</span>Datos personales</h3>
-      <p>Para el tratamiento de los datos de los compradores del Cliente, el Cliente actúa como <strong>responsable</strong> y el Prestador como <strong>encargado</strong> (Ley 1581 de 2012 y Decreto 1074 de 2015). El Prestador se obliga a: (i) usar los datos únicamente para prestar el servicio; (ii) aplicar medidas de seguridad razonables; (iii) no transferirlos a terceros sin autorización, salvo los proveedores necesarios para la operación; (iv) atender las solicitudes de los titulares que el Cliente le traslade; (v) notificar al Cliente cualquier incidente de seguridad; y (vi) devolver o eliminar los datos al terminar el acuerdo. El Cliente garantiza contar con las autorizaciones de los titulares y con su política de tratamiento de datos.</p>
+      <p>Para el tratamiento de los datos de los clientes, prospectos y destinatarios del Cliente, el Cliente actúa como <strong>responsable</strong> y el Prestador como <strong>encargado</strong> (Ley 1581 de 2012 y Decreto 1074 de 2015). El Prestador se obliga a: (i) usar los datos únicamente para prestar el servicio; (ii) aplicar medidas de seguridad razonables; (iii) no transferirlos a terceros sin autorización, salvo los proveedores necesarios para la operación; (iv) atender las solicitudes de los titulares que el Cliente le traslade; (v) notificar al Cliente cualquier incidente de seguridad; y (vi) devolver o eliminar los datos al terminar el acuerdo. El Cliente garantiza contar con las autorizaciones de los titulares y con su política de tratamiento de datos.</p>
     </article>
   </section>
 
@@ -612,7 +618,7 @@
   <div class="wrap">
     <div>
       <div class="foot-tag">Anexo A — Luxe Grip &amp; Cattle Brand</div>
-      <p class="foot-note">Documento complementario de la propuesta del 30 de noviembre de 2026. Prohibida su divulgación o reproducción total o parcial sin autorización.</p>
+      <p class="foot-note">Documento complementario de la propuesta del 3 de diciembre de 2026. Prohibida su divulgación o reproducción total o parcial sin autorización.</p>
     </div>
     <div class="footer-actions">
       <a class="btn btn-ghost no-print" href="index.html">
