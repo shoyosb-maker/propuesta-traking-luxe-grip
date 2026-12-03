@@ -314,6 +314,43 @@
 
     h2,h3,.sec-head,.clause,.table-wrap,.note{orphans:3;widows:3}
   }
+
+  /* ---------- Visor PDF ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
+    padding:20px;background:rgba(5,7,11,.8);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .modal[hidden]{display:none}
+  .modal-card{
+    width:100%;max-width:1080px;max-height:92vh;border-radius:16px;padding:20px;
+    display:flex;flex-direction:column;overflow:hidden;
+    background:linear-gradient(180deg,#18202E,#101319);
+    border:1px solid rgba(212,175,55,.32);
+    box-shadow:0 30px 80px rgba(0,0,0,.75);
+  }
+  .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .modal-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .modal-card h3{font-family:var(--serif);font-size:23px;line-height:1.25;color:var(--text);margin:0}
+  .modal-close{
+    width:34px;height:34px;border-radius:9px;border:1px solid rgba(212,175,55,.28);
+    background:rgba(21,28,40,.9);color:var(--text-2);font-size:20px;line-height:1;cursor:pointer;flex:0 0 auto;
+  }
+  .modal-close:hover{background:rgba(30,38,56,.95);color:var(--text)}
+  .modal-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:18px;flex:1;min-height:0}
+  .pdf-frame{width:100%;height:100%;min-height:480px;border-radius:12px;border:1px solid rgba(212,175,55,.24);background:#fff}
+  .pdf-side{display:flex;flex-direction:column;gap:10px;min-width:0;overflow:auto;padding-right:4px}
+  .modal-card p{font-size:14px;line-height:1.6;color:var(--text-2);margin:0 0 10px}
+  .modal-steps{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--text-2);display:grid;gap:6px}
+  .modal-steps strong{color:var(--text)}
+  .modal-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin-top:auto;padding-top:8px}
+  .modal-mail{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(59,130,246,.4)}
+  body.modal-open{overflow:hidden}
+  @media (max-width:860px){
+    .modal-body{grid-template-columns:1fr;overflow:auto}
+    .pdf-frame{min-height:55vh;height:55vh}
+    .pdf-side{overflow:visible}
+  }
 </style>
 </head>
 <body>
@@ -633,6 +670,33 @@
   </div>
 </footer>
 
+<div class="modal no-print" id="pdf-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-kicker">Vista previa del PDF</div>
+        <h3 id="pdf-modal-title">Revisa el anexo antes de descargarlo</h3>
+      </div>
+      <button class="modal-close" id="modal-cancel" type="button" aria-label="Cerrar vista previa">×</button>
+    </div>
+    <div class="modal-body">
+      <iframe class="pdf-frame" id="pdf-frame" src="Anexo-A-Condiciones-Legales.pdf#view=FitH" title="Vista previa del PDF del anexo legal"></iframe>
+      <div class="pdf-side">
+        <p>Esta es la vista previa del PDF publicado. Para incluir tus datos y la firma, usa <strong>Imprimir / Guardar como PDF</strong>.</p>
+        <ol class="modal-steps">
+          <li>Completa los datos de las partes y firma en <strong>Aceptación del anexo</strong>.</li>
+          <li>Pulsa <strong>Imprimir / Guardar como PDF</strong> y elige «Guardar como PDF».</li>
+          <li>Envía una copia diligenciada y firmada a <a class="modal-mail" href="mailto:shoyosb@gmail.com?subject=Anexo%20A%20Luxe%20Grip%20%E2%80%94%20documento%20firmado">shoyosb@gmail.com</a> o al WhatsApp <strong>+57 317 736 6474</strong>.</li>
+        </ol>
+        <div class="modal-actions">
+          <a class="btn btn-ghost" href="Anexo-A-Condiciones-Legales.pdf" download>Descargar PDF</a>
+          <button class="btn btn-gold" id="modal-ok" type="button">Imprimir / Guardar como PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   var STORAGE_KEY = 'luxe-grip-anexo-v1';
@@ -854,10 +918,39 @@
     window.addEventListener('afterprint', repaint);
   });
 
+  /* ---------- Visor PDF ---------- */
+  var modal = document.getElementById('pdf-modal');
+  var modalOk = document.getElementById('modal-ok');
+  var modalCancel = document.getElementById('modal-cancel');
+
+  function openModal() {
+    if (!modal) { window.print(); return; }
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    if (modalOk) modalOk.focus();
+  }
+  function closeModal() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+  function printPdf() {
+    closeModal();
+    setTimeout(function () { window.print(); }, 80);
+  }
+
   ['btn-pdf', 'btn-pdf-footer'].forEach(function (id) {
     var btn = document.getElementById(id);
-    if (btn) btn.addEventListener('click', function () { window.print(); });
+    if (btn) btn.addEventListener('click', openModal);
   });
+  if (modalOk) modalOk.addEventListener('click', printPdf);
+  if (modalCancel) modalCancel.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+  }
 })();
 </script>
 </body>
