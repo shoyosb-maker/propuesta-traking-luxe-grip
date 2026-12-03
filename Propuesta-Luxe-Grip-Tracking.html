@@ -148,6 +148,7 @@
     overflow-x:auto;border-radius:12px;
     border:1px solid rgba(255,255,255,.06);
     background:rgba(11,14,19,.55);
+    -webkit-overflow-scrolling:touch;
   }
   table{width:100%;border-collapse:collapse;font-size:14px}
   thead th{
@@ -171,7 +172,16 @@
     color:#12151C!important;font-family:var(--mono);font-weight:700;
     letter-spacing:.05em;border-bottom:0;
   }
+  tbody tr:hover td{background:rgba(212,175,55,.055)}
+  tbody td{overflow-wrap:anywhere}
+  .phase-table th:nth-child(1),.phase-table td:nth-child(1){width:88px}
+  .phase-table th:nth-child(2),.phase-table td:nth-child(2){width:40%}
+  .phase-table th:nth-child(3),.phase-table td:nth-child(3){width:106px}
+  .phase-table th:nth-child(4),.phase-table td:nth-child(4){width:72px;text-align:center;vertical-align:middle}
+  .phase-table th:nth-child(5),.phase-table td:nth-child(5){width:124px}
+  .phase-table .badge{white-space:nowrap}
   .code{font-family:var(--mono);font-size:12.5px;color:var(--gold-light)}
+  td.code{white-space:nowrap}
   .badge{
     display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
     text-transform:uppercase;padding:3px 9px;border-radius:7px;
@@ -459,17 +469,59 @@
     .card,.cover{padding:24px}
     .brand-sub{display:none}
   }
-  @media (max-width:700px){
+  @media (max-width:900px){
+    /* Tablas anchas: cada fila se convierte en una ficha legible */
+    .table-wrap--responsive{padding:10px;background:rgba(11,14,19,.34);border-color:rgba(212,175,55,.16)}
+    .responsive-table{display:block;width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+    .responsive-table thead{display:none}
+    .responsive-table tbody{display:block}
+    .responsive-table tbody tr{
+      display:block;padding:12px 13px;margin:0 0 9px;border-radius:10px;
+      background:rgba(8,11,16,.34);border:1px solid rgba(255,255,255,.07);
+    }
+    .responsive-table tbody tr:last-child{margin-bottom:0}
+    .responsive-table tbody tr:nth-child(even){background:rgba(8,11,16,.34)}
+    .responsive-table tbody td{
+      display:grid;grid-template-columns:minmax(76px,32%) minmax(0,1fr);gap:12px;
+      align-items:start;padding:6px 0;border:0;background:transparent!important;
+      width:auto!important;max-width:none!important;
+      font-size:13px;line-height:1.5;text-align:left;
+    }
+    .responsive-table tbody td::before{
+      content:attr(data-label);text-align:left;
+      font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;
+      color:var(--gold);padding-top:2px;line-height:1.4;
+    }
+    .responsive-table tbody td .cell-value{min-width:0;text-align:right;overflow-wrap:anywhere}
+    .responsive-table tbody td.num{text-align:right;white-space:normal}
+    .responsive-table tbody td:empty{display:none}
+    .responsive-table tbody td .badge{white-space:nowrap}
+    .responsive-table tbody tr.total-row{
+      display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;
+      background:linear-gradient(135deg,#E5C158,#D4AF37)!important;
+      border:0;padding:13px 14px;
+    }
+    .responsive-table tbody tr.total-row td{
+      display:inline-flex;justify-content:flex-start;text-align:left;padding:0;
+      color:#12151C!important;font-family:var(--mono);font-size:12.5px;font-weight:700;
+      letter-spacing:.04em;
+    }
+    .responsive-table tbody tr.total-row td::before{display:none}
+    .responsive-table tbody tr.total-row td.num{margin-left:auto;white-space:nowrap}
+    .responsive-table tbody tr.total-row td:empty{display:none}
+    .phase-check{width:22px;height:22px}
     .fab{display:none}
   }
   @media (max-width:560px){
     .q-value{font-size:17px}
-    table{font-size:12px}
-    thead th{white-space:normal;font-size:8.5px;letter-spacing:.1em;padding:8px}
-    tbody td{padding:8px}
-    .code{font-size:11px}
-    .table-wrap{scrollbar-width:none;-ms-overflow-style:none}
-    .table-wrap::-webkit-scrollbar{display:none}
+    table{font-size:12.5px}
+    thead th{white-space:normal;font-size:9.5px;letter-spacing:.1em;padding:9px 10px}
+    tbody td{padding:9px 10px}
+    .code{font-size:11.5px}
+    .table-wrap{scrollbar-width:thin;-ms-overflow-style:auto}
+    .table-wrap::-webkit-scrollbar{display:block;height:6px}
+    .table-wrap::-webkit-scrollbar-thumb{background:rgba(212,175,55,.35);border-radius:999px}
+    .table-wrap::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
     .meta-grid{grid-template-columns:1fr}
     .toc ol{grid-template-columns:1fr}
     .header-actions .btn span{display:none}
@@ -594,6 +646,26 @@
     .total-row td{background:#D4AF37!important;color:#12151C!important}
     .badge{background:#F4EEDC;color:#6B5A22;border:1px solid #D8CBA6}
     .code{color:#6B5A22}
+
+    /* En papel las tablas vuelven a su formato normal */
+    .table-wrap--responsive{padding:0!important;background:#fff!important;border:1px solid #E2D9BE!important}
+    .responsive-table{display:table!important;width:100%!important;border-collapse:collapse!important;font-size:9.4pt!important}
+    .responsive-table thead{display:table-header-group!important}
+    .responsive-table tbody{display:table-row-group!important}
+    .responsive-table tbody tr{display:table-row!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important}
+    .responsive-table tbody td{
+      display:table-cell!important;width:auto!important;max-width:none!important;
+      padding:2mm 3mm!important;border-bottom:1px solid #EDEADF!important;
+      background:transparent!important;text-align:left!important;font-size:9.4pt!important;
+      overflow-wrap:normal!important;
+    }
+    .responsive-table tbody td::before{display:none!important}
+    .responsive-table tbody td .cell-value{display:inline!important;text-align:inherit!important;overflow-wrap:normal!important}
+    .responsive-table tbody td.num{text-align:right!important;white-space:nowrap!important}
+    .responsive-table tbody tr:nth-child(even) td{background:#FCFBF7!important}
+    .responsive-table tbody tr.total-row{display:table-row!important}
+    .responsive-table tbody tr.total-row td{display:table-cell!important;background:#D4AF37!important;color:#12151C!important;text-align:left!important}
+    .responsive-table tbody tr.total-row td.num{text-align:right!important}
 
     .note{background:#FBF8F0!important;border:1px solid #EFE6CD!important;border-left:3px solid #D4AF37!important;font-size:9.6pt;break-inside:avoid;color:#3A4250}
     .note strong{color:#12151C!important}
@@ -1076,7 +1148,7 @@
 
     <h3 style="margin-top:24px">9.2 Programa completo por fases</h3>
     <div class="table-wrap" style="break-inside:avoid">
-      <table>
+      <table class="phase-table">
         <thead><tr><th>Fase</th><th>Alcance</th><th>Duración</th><th>Incluir</th><th>Condición</th><th class="num">Valor COP</th></tr></thead>
         <tbody>
           <tr>
@@ -1114,8 +1186,7 @@
           <tr class="total-row">
             <td colspan="2">TOTAL SELECCIONADO</td>
             <td id="phase-weeks" style="white-space:nowrap">8 semanas</td>
-            <td colspan="2"></td>
-            <td class="num" id="phase-total">$5.700.000</td>
+            <td colspan="3" class="num" id="phase-total">$5.700.000</td>
           </tr>
         </tbody>
       </table>
@@ -1682,6 +1753,33 @@
     if (checkbox) checkbox.addEventListener('change', update);
   });
   update();
+})();
+</script>
+<script>
+(function () {
+  var tables = document.querySelectorAll('table');
+  Array.prototype.forEach.call(tables, function (table) {
+    var headers = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) {
+      return th.textContent.trim();
+    });
+    if (headers.length < 3) return;
+    table.classList.add('responsive-table');
+    var wrap = table.closest('.table-wrap');
+    if (wrap) wrap.classList.add('table-wrap--responsive');
+    Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (row) {
+      if (row.classList.contains('total-row') || row.querySelector('td[colspan]')) return;
+      Array.prototype.forEach.call(row.children, function (cell, index) {
+        if (cell.tagName !== 'TD' || !headers[index]) return;
+        cell.setAttribute('data-label', headers[index]);
+        if (!cell.querySelector(':scope > .cell-value')) {
+          var value = document.createElement('span');
+          value.className = 'cell-value';
+          while (cell.firstChild) value.appendChild(cell.firstChild);
+          cell.appendChild(value);
+        }
+      });
+    });
+  });
 })();
 </script>
 </body>

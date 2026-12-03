@@ -35,6 +35,8 @@ Documentos de la propuesta comercial y su anexo legal para el CRM logístico y c
 
 El alcance detallado de las fases 2 (USPS), 3 (Meta) y 4 (IA) está en la sección 03. La propuesta incluye un **selector interactivo de fases** en la sección 09: la base Fases 1 + 2 queda fija y las fases 3 y 4 se pueden marcar para actualizar el total y la duración. El **valor inicial de la sección 16** también se recalcula como el 50% de las fases seleccionadas. El PDF se genera con la selección visible al momento de imprimir.
 
+En pantallas de hasta 900 px, las tablas anchas se convierten en fichas apiladas con etiqueta y valor para facilitar la lectura en móvil y tableta. En escritorio y en el PDF conservan el formato tabular.
+
 Mantenimiento: **USD $75/mes**.
 
 Tanto la propuesta como el anexo incluyen un enlace **Inicio** en el encabezado y **Volver al inicio** en el pie para regresar a la portada (`index.html`).

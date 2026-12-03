@@ -128,14 +128,14 @@
     text-transform:uppercase;color:var(--gold);margin-right:8px;
   }
 
-  .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(11,14,19,.55)}
+  .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(11,14,19,.55);-webkit-overflow-scrolling:touch}
   table{width:100%;border-collapse:collapse;font-size:14px}
   thead th{
     background:#0b0e13;color:var(--gold);font-family:var(--mono);font-size:10.5px;font-weight:600;
     letter-spacing:.16em;text-transform:uppercase;text-align:left;padding:11px 16px;
     border-bottom:1px solid rgba(212,175,55,.22);
   }
-  tbody td{padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.055);color:var(--text-2);vertical-align:top}
+  tbody td{padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.055);color:var(--text-2);vertical-align:top;overflow-wrap:anywhere}
   tbody tr:nth-child(even) td{background:rgba(255,255,255,.022)}
   tbody tr:last-child td{border-bottom:0}
   tbody td:first-child{color:var(--text);width:38%}
@@ -217,6 +217,9 @@
     .meta-grid{grid-template-columns:1fr}
     .header-actions .btn span{display:none}
     .header-actions .btn{padding:11px}
+    table{font-size:12.5px}
+    thead th{padding:9px 10px;font-size:9.5px;letter-spacing:.1em}
+    tbody td{padding:9px 10px}
   }
 
   @media print{
